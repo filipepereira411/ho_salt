@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ho salt — Portal de Acesso (Clientes e Administração)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --client-primary: #f59e0b;
+    --client-dark: #d97706;
+    --client-soft: #fef3c7;
+    --admin-primary: #1e293b;
+    --admin-dark: #0f172a;
+    --admin-accent: #ec4899;
+    --danger: #ef4444;
+    --success: #10b981;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 800;
+    font-size: 1.25rem;
+  }
+
+  .brand-badge {
+    background: var(--client-primary);
+    color: #fff;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+
+  .portal-switcher {
+    display: flex;
+    background: var(--bg);
+    padding: 0.3rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .portal-btn {
+    border: none;
+    background: transparent;
+    padding: 0.5rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .portal-btn.active-client {
+    background: var(--client-primary);
+    color: #fff;
+  }
+
+  .portal-btn.active-admin {
+    background: var(--admin-primary);
+    color: #fff;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 440px;
+    padding: 2rem;
+    transition: border-color 0.2s;
+  }
+
+  .card.dashboard-card {
+    max-width: 960px;
+  }
+
+  .card.admin-mode {
+    border-top: 5px solid var(--admin-primary);
+  }
+
+  .card.client-mode {
+    border-top: 5px solid var(--client-primary);
+  }
+
+  .role-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .role-tag.client {
+    background: var(--client-soft);
+    color: var(--client-dark);
+  }
+
+  .role-tag.admin {
+    background: #e2e8f0;
+    color: var(--admin-dark);
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  p.subtitle {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .form-group {
+    margin-bottom: 1.1rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus {
+    border-color: var(--client-primary);
+  }
+
+  .admin-mode input:focus {
+    border-color: var(--admin-primary);
+  }
+
+  .btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .btn:active {
+    transform: scale(0.99);
+  }
+
+  .btn-client {
+    background: var(--client-primary);
+    color: #fff;
+  }
+
+  .btn-client:hover {
+    background: var(--client-dark);
+  }
+
+  .btn-admin {
+    background: var(--admin-primary);
+    color: #fff;
+  }
+
+  .btn-admin:hover {
+    background: var(--admin-dark);
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: auto;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: #fff;
+    width: auto;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .links-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .link-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+
+  .link-btn:hover {
+    color: var(--text);
+  }
+
+  .alert {
+    padding: 0.75rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    display: none;
+  }
+
+  .alert.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+
+  .alert.success {
+    display: block;
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+
+  .demo-box {
+    margin-top: 1.5rem;
+    padding: 0.85rem;
+    background: var(--bg);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+  }
+
+  .demo-box strong {
+    color: var(--text);
+  }
+
+  /* Dashboard Styles */
+  .dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .cat-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    background: var(--bg);
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .cat-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cat-card h3 {
+    font-size: 1rem;
+  }
+
+  .cat-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .admin-controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .admin-controls input {
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">Ho salt</span>
+    <span>Portal de Personagens</span>
+  </div>
+  <div class="portal-switcher" id="portalSwitcher">
+    <button class="portal-btn active-client" id="btnSwitchClient" onclick="switchPortal('client')">Área de Clientes</button>
+    <button class="portal-btn" id="btnSwitchAdmin" onclick="switchPortal('admin')">Administração</button>
+  </div>
+</header>
+
+<main>
+  <!-- VIEW: LOGIN -->
+  <div class="card client-mode" id="authCard">
+    <span class="role-tag client" id="roleTag">Portal do Cliente</span>
+    <h1 id="authTitle">Iniciar Sessão (Cliente)</h1>
+    <p class="subtitle" id="authSubtitle">Aceda à sua conta de fã para explorar as fichas das personagens de Ho salt.</p>
+
+    <div class="alert" id="alertBox"></div>
+
+    <!-- Form Login -->
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="loginEmail">E-mail</label>
+        <input type="email" id="loginEmail" required placeholder="exemplo@hosalt.pt">
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Palavra-passe</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-client" id="submitLoginBtn">Entrar como Cliente</button>
+
+      <div class="links-row">
+        <button type="button" class="link-btn" onclick="showForgot()">Esqueci a senha</button>
+        <button type="button" class="link-btn" onclick="fillDemo()">Preencher dados de teste</button>
+      </div>
+    </form>
+
+    <!-- Form Esqueci a Senha -->
+    <form id="forgotForm" class="hidden" onsubmit="handleForgot(event)">
+      <div class="form-group">
+        <label for="forgotEmail">E-mail registado</label>
+        <input type="email" id="forgotEmail" required placeholder="Introduza o seu e-mail">
+      </div>
+      <div class="form-group">
+        <label for="newPassword">Nova palavra-passe</label>
+        <input type="password" id="newPassword" required minlength="4" placeholder="Nova senha (mín. 4 caracteres)">
+      </div>
+      <button type="submit" class="btn btn-client" id="submitForgotBtn">Redefinir Palavra-passe</button>
+
+      <div class="links-row">
+        <button type="button" class="link-btn" onclick="showLogin()">← Voltar ao Login</button>
+      </div>
+    </form>
+
+    <div class="demo-box" id="demoInfo">
+      <strong>Credenciais de Teste (Cliente):</strong><br>
+      E-mail: <code>cliente@hosalt.pt</code> | Senha: <code>1234</code>
+    </div>
+  </div>
+
+  <!-- VIEW: DASHBOARD -->
+  <div class="card dashboard-card hidden" id="dashboardCard">
+    <div class="dash-header">
+      <div>
+        <span class="role-tag" id="dashRoleTag">Sessão Ativa</span>
+        <h1 id="dashTitle">Bem-vindo</h1>
+        <p class="subtitle" id="dashSubtitle" style="margin-bottom:0;"></p>
+      </div>
+      <button class="btn btn-danger" onclick="handleLogout()">Terminar Sessão (Logout)</button>
+    </div>
+
+    <!-- Secção exclusiva de Admin -->
+    <div id="adminPanel" class="hidden">
+      <h2 style="font-size:1.1rem; margin-bottom:0.75rem;">Gestão de Personagens (Modo Administrador)</h2>
+      <div class="admin-controls">
+        <input type="text" id="newCatName" placeholder="Nome do gato (ex: Kiwi)">
+        <input type="text" id="newCatRow" placeholder="Fila (Frente / Trás)">
+        <input type="text" id="newCatDesc" placeholder="Descrição breve">
+        <button class="btn btn-admin" style="width:auto;" onclick="addCharacter()">+ Adicionar</button>
+      </div>
+    </div>
+
+    <div class="grid" id="charactersGrid"></div>
+  </div>
+</main>
+
+<script>
+  // Base de dados simulada em localStorage para suportar redefinição de senha e gestão
+  const DEFAULT_USERS = {
+    client: { email: "cliente@hosalt.pt", pass: "1234", name: "Fã Ho salt (Cliente)" },
+    admin:  { email: "admin@hosalt.pt",   pass: "admin123", name: "Administrador Ho salt" }
+  };
+
+  const DEFAULT_CATS = [
+    { name: "Half", row: "Fila da frente", color: "#e2e8f0", desc: "Gata branca pequena com heterocromia (olho amarelo e azul)." },
+    { name: "Curry", row: "Fila da frente", color: "#f97316", desc: "Gato macho tricolor (branco, cinzento e laranja) muito energético." },
+    { name: "Sig", row: "Fila da frente", color: "#1e293b", desc: "Gata preta calma de olhos amarelos e orelhas cor-de-rosa." },
+    { name: "Maya", row: "Fila da frente", color: "#eab308", desc: "Gata-leopardo amarela com riscas castanhas e olhos verdes." },
+    { name: "Amogus", row: "Fila de trás", color: "#64748b", desc: "Gato cinzento fofo de expressão animada." },
+    { name: "Stripe", row: "Fila de trás", color: "#334155", desc: "Gato cinzento-escuro com riscas no rosto e tronco." },
+    { name: "Loaf", row: "Fila de trás", color: "#fbbf24", desc: "Gata bege/amarela-torrada que se transforma em pão." },
+    { name: "Salgu", row: "Fila de trás", color: "#f472b6", desc: "Gato Sphynx cor-de-rosa sem pelo, excêntrico e divertido." }
+  ];
+
+  let currentPortal = "client"; // 'client' ou 'admin'
+
+  function getUsers() {
+    const saved = localStorage.getItem("hosalt_users");
+    if (!saved) {
+      localStorage.setItem("hosalt_users", JSON.stringify(DEFAULT_USERS));
+      return DEFAULT_USERS;
+    }
+    return JSON.parse(saved);
+  }
+
+  function saveUsers(users) {
+    localStorage.setItem("hosalt_users", JSON.stringify(users));
+  }
+
+  function getCats() {
+    const saved = localStorage.getItem("hosalt_cats");
+    if (!saved) {
+      localStorage.setItem("hosalt_cats", JSON.stringify(DEFAULT_CATS));
+      return DEFAULT_CATS;
+    }
+    return JSON.parse(saved);
+  }
+
+  function saveCats(cats) {
+    localStorage.setItem("hosalt_cats", JSON.stringify(cats));
+  }
+
+  function showAlert(msg, type) {
+    const box = document.getElementById("alertBox");
+    box.textContent = msg;
+    box.className = "alert " + type;
+  }
+
+  function clearAlert() {
+    const box = document.getElementById("alertBox");
+    box.className = "alert";
+    box.textContent = "";
+  }
+
+  function switchPortal(role) {
+    currentPortal = role;
+    clearAlert();
+    showLogin();
+
+    const authCard = document.getElementById("authCard");
+    const roleTag = document.getElementById("roleTag");
+    const authTitle = document.getElementById("authTitle");
+    const authSubtitle = document.getElementById("authSubtitle");
+    const submitLoginBtn = document.getElementById("submitLoginBtn");
+    const submitForgotBtn = document.getElementById("submitForgotBtn");
+    const demoInfo = document.getElementById("demoInfo");
+    const btnClient = document.getElementById("btnSwitchClient");
+    const btnAdmin = document.getElementById("btnSwitchAdmin");
+
+    document.getElementById("loginEmail").value = "";
+    document.getElementById("loginPassword").value = "";
+
+    if (role === "client") {
+      btnClient.className = "portal-btn active-client";
+      btnAdmin.className = "portal-btn";
+      authCard.className = "card client-mode";
+      roleTag.className = "role-tag client";
+      roleTag.textContent = "Portal do Cliente";
+      authTitle.textContent = "Iniciar Sessão (Cliente)";
+      authSubtitle.textContent = "Aceda à sua conta de fã para explorar as fichas das personagens de Ho salt.";
+      submitLoginBtn.className = "btn btn-client";
+      submitLoginBtn.textContent = "Entrar como Cliente";
+      submitForgotBtn.className = "btn btn-client";
+      demoInfo.innerHTML = '<strong>Credenciais de Teste (Cliente):</strong><br>E-mail: <code>cliente@hosalt.pt</code> | Senha: <code>1234</code>';
+    } else {
+      btnClient.className = "portal-btn";
+      btnAdmin.className = "portal-btn active-admin";
+      authCard.className = "card admin-mode";
+      roleTag.className = "role-tag admin";
+      roleTag.textContent = "Acesso Restrito • Admin";
+      authTitle.textContent = "Iniciar Sessão (Administração)";
+      authSubtitle.textContent = "Área reservada para gerir o catálogo de gatos e conteúdos do portal.";
+      submitLoginBtn.className = "btn btn-admin";
+      submitLoginBtn.textContent = "Entrar como Administrador";
+      submitForgotBtn.className = "btn btn-admin";
+      demoInfo.innerHTML = '<strong>Credenciais de Teste (Admin):</strong><br>E-mail: <code>admin@hosalt.pt</code> | Senha: <code>admin123</code>';
+    }
+  }
+
+  function fillDemo() {
+    const users = getUsers();
+    document.getElementById("loginEmail").value = users[currentPortal].email;
+    document.getElementById("loginPassword").value = users[currentPortal].pass;
+    clearAlert();
+  }
+
+  function showForgot() {
+    clearAlert();
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("forgotForm").classList.remove("hidden");
+    document.getElementById("authTitle").textContent = currentPortal === "client" ? "Recuperar Senha (Cliente)" : "Recuperar Senha (Admin)";
+    document.getElementById("authSubtitle").textContent = "Confirme o e-mail da conta para definir uma nova palavra-passe.";
+  }
+
+  function showLogin() {
+    clearAlert();
+    document.getElementById("forgotForm").classList.add("hidden");
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("authTitle").textContent = currentPortal === "client" ? "Iniciar Sessão (Cliente)" : "Iniciar Sessão (Administração)";
+    document.getElementById("authSubtitle").textContent = currentPortal === "client"
+      ? "Aceda à sua conta de fã para explorar as fichas das personagens de Ho salt."
+      : "Área reservada para gerir o catálogo de gatos e conteúdos do portal.";
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const pass = document.getElementById("loginPassword").value;
+    const users = getUsers();
+    const targetUser = users[currentPortal];
+
+    if (email === targetUser.email.toLowerCase() && pass === targetUser.pass) {
+      sessionStorage.setItem("hosalt_session", JSON.stringify({ role: currentPortal, email: targetUser.email, name: targetUser.name }));
+      renderDashboard();
+    } else {
+      showAlert("E-mail ou palavra-passe incorretos para o portal de " + (currentPortal === "client" ? "Clientes." : "Administração."), "error");
+    }
+  }
+
+  function handleForgot(e) {
+    e.preventDefault();
+    const email = document.getElementById("forgotEmail").value.trim().toLowerCase();
+    const newPass = document.getElementById("newPassword").value;
+    const users = getUsers();
+    const targetUser = users[currentPortal];
+
+    if (email === targetUser.email.toLowerCase()) {
+      users[currentPortal].pass = newPass;
+      saveUsers(users);
+      showLogin();
+      showAlert("Palavra-passe atualizada com sucesso! Já pode iniciar sessão com a nova senha.", "success");
+      document.getElementById("loginEmail").value = targetUser.email;
+    } else {
+      showAlert("O e-mail introduzido não corresponde a nenhuma conta de " + (currentPortal === "client" ? "Cliente." : "Administrador."), "error");
+    }
+  }
+
+  function handleLogout() {
+    sessionStorage.removeItem("hosalt_session");
+    document.getElementById("dashboardCard").classList.add("hidden");
+    document.getElementById("authCard").classList.remove("hidden");
+    document.getElementById("portalSwitcher").classList.remove("hidden");
+    switchPortal(currentPortal);
+    showAlert("Sessão terminada com segurança.", "success");
+  }
+
+  function renderDashboard() {
+    const raw = sessionStorage.getItem("hosalt_session");
+    if (!raw) return;
+    const session = JSON.parse(raw);
+
+    document.getElementById("authCard").classList.add("hidden");
+    document.getElementById("portalSwitcher").classList.add("hidden");
+    const dashCard = document.getElementById("dashboardCard");
+    dashCard.classList.remove("hidden");
+
+    const dashRoleTag = document.getElementById("dashRoleTag");
+    const dashTitle = document.getElementById("dashTitle");
+    const dashSubtitle = document.getElementById("dashSubtitle");
+    const adminPanel = document.getElementById("adminPanel");
+
+    if (session.role === "admin") {
+      dashCard.className = "card dashboard-card admin-mode";
+      dashRoleTag.className = "role-tag admin";
+      dashRoleTag.textContent = "Painel de Administração";
+      dashTitle.textContent = "Olá, " + session.name;
+      dashSubtitle.textContent = "Tem permissão para adicionar ou remover personagens do catálogo.";
+      adminPanel.classList.remove("hidden");
+    } else {
+      dashCard.className = "card dashboard-card client-mode";
+      dashRoleTag.className = "role-tag client";
+      dashRoleTag.textContent = "Área de Cliente";
+      dashTitle.textContent = "Olá, " + session.name;
+      dashSubtitle.textContent = "Consulta de personagens oficiais do canal Ho salt (modo leitura).";
+      adminPanel.classList.add("hidden");
+    }
+
+    renderCats(session.role === "admin");
+  }
+
+  function renderCats(isAdmin) {
+    const grid = document.getElementById("charactersGrid");
+    const cats = getCats();
+    grid.innerHTML = "";
+
+    cats.forEach((cat, idx) => {
+      const card = document.createElement("div");
+      card.className = "cat-card";
+      card.innerHTML = `
+        <div class="cat-header">
+          <span class="cat-dot" style="background:${cat.color};"></span>
+          <h3>${cat.name}</h3>
+        </div>
+        <p style="font-weight:600; color:#475569; margin-bottom:0.3rem;">${cat.row}</p>
+        <p>${cat.desc}</p>
+        ${isAdmin ? `<button class="link-btn" style="color:#ef4444; margin-top:0.6rem;" onclick="removeCharacter(${idx})">Remover</button>` : ""}
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function addCharacter() {
+    const name = document.getElementById("newCatName").value.trim();
+    const row = document.getElementById("newCatRow").value.trim() || "Fila extra";
+    const desc = document.getElementById("newCatDesc").value.trim() || "Nova personagem adicionada pelo administrador.";
+    if (!name) return;
+
+    const cats = getCats();
+    cats.push({ name, row, color: "#ec4899", desc });
+    saveCats(cats);
+
+    document.getElementById("newCatName").value = "";
+    document.getElementById("newCatRow").value = "";
+    document.getElementById("newCatDesc").value = "";
+    renderCats(true);
+  }
+
+  function removeCharacter(index) {
+    const cats = getCats();
+    cats.splice(index, 1);
+    saveCats(cats);
+    renderCats(true);
+  }
+
+  // Verificar sessão ativa ao carregar
+  window.addEventListener("DOMContentLoaded", () => {
+    if (sessionStorage.getItem("hosalt_session")) {
+      renderDashboard();
+    }
+  });
+</script>
+</body>
+</html>
