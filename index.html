@@ -126,6 +126,17 @@
             border-radius: 6px;
             color: #4a5568;
         }
+        .card-link {
+            display: inline-block;
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #2b6cb0;
+            text-decoration: none;
+        }
+        .card-link:hover {
+            text-decoration: underline;
+        }
         footer {
             text-align: center;
             margin-top: 3rem;
@@ -142,7 +153,7 @@
     </header>
 
     <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterCards('all', this)">Todos (8)</button>
+        <button class="filter-btn active" onclick="filterCards('all', this)">Todos (9)</button>
         <button class="filter-btn" onclick="filterCards('frente', this)">Fila da Frente</button>
         <button class="filter-btn" onclick="filterCards('tras', this)">Fila de Trás</button>
     </div>
@@ -267,12 +278,28 @@
                 <span class="tag">Elenco</span>
             </div>
         </article>
+        <article class="card" data-row="tras" style="--card-accent: #a0aec0;">
+            <div>
+                <div class="card-header">
+                    <h2>Spoon</h2>
+                    <span class="badge">Objeto</span>
+                </div>
+                <p class="appearance">Colher cinzenta com olhos de contas pretas e boca neutra</p>
+                <p class="description">Personagem secundária que não é um gato: salta de tudo o que toca, parte a loiça e faz música com os impactos — o Ho salt tem medo dela.</p>
+                <a class="card-link" href="/spoon">Ficha →</a>
+            </div>
+            <div class="tags">
+                <span class="tag">Meme</span>
+                <span class="tag">Side character</span>
+            </div>
+        </article>
     </main>
 
     <footer>
         <p>Baseado nas personagens do canal de animação Ho salt.</p>
         <p style="margin-top: 0.5rem;"><a href="/auth" style="color: #2b6cb0; font-weight: 600;">Portal de Acesso (Clientes e Administração) →</a></p>
         <p style="margin-top: 0.35rem;"><a href="/homem" style="color: #2b6cb0; font-weight: 600;">O Homem e Dono dos Gatos →</a></p>
+        <p style="margin-top: 0.35rem;"><a href="/spoon" style="color: #2b6cb0; font-weight: 600;">Spoon, a colher →</a></p>
     </footer>
 
     <script>
