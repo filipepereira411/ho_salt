@@ -17,9 +17,10 @@ Ambos os projetos estão ligados a este repositório e publicam a partir da bran
 | Ficheiro | Descrição |
 | --- | --- |
 | `index.html` | Elenco de personagens (filtro Fila da Frente / Fila de Trás). |
+| `homem/index.html` | Página do Ho salt "O Homem e Dono dos Gatos" (personagem e criador). |
 | `auth/index.html` | Portal de acesso com login de Cliente e de Administrador (dados simulados em `localStorage`). |
 
-Também disponível em https://hosalt.vercel.app/auth.
+Também disponível em https://hosalt.vercel.app/homem e https://hosalt.vercel.app/auth.
 
 ## Local
 
