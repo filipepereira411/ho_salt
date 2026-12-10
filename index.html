@@ -38,6 +38,30 @@
             color: var(--text-muted);
             font-size: 1.05rem;
         }
+        .callout {
+            max-width: 1100px;
+            margin: 0 auto 2rem auto;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            border-radius: 12px;
+            padding: 0.9rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+        .callout a {
+            font-weight: 700;
+            color: #2b6cb0;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .callout a:hover {
+            text-decoration: underline;
+        }
         .filter-bar {
             display: flex;
             justify-content: center;
@@ -149,8 +173,13 @@
 
     <header>
         <h1>Elenco de Ho salt</h1>
-        <p>Guia rápido das principais personagens felinas do canal de animação sul-coreano Ho salt.</p>
+        <p>Guia rápido das personagens do canal de animação sul-coreano Ho salt: os gatos, o criador e até uma colher.</p>
     </header>
+
+    <div class="callout">
+        <span><strong>Novo:</strong> os personagens também podem viver no teu rato (PC) ou no teu dedo (telefone) — apps gratuitas.</span>
+        <a href="/rato">Ver e transferir →</a>
+    </div>
 
     <div class="filter-bar">
         <button class="filter-btn active" onclick="filterCards('all', this)">Todos (9)</button>
@@ -300,6 +329,7 @@
         <p style="margin-top: 0.5rem;"><a href="/auth" style="color: #2b6cb0; font-weight: 600;">Portal de Acesso (Clientes e Administração) →</a></p>
         <p style="margin-top: 0.35rem;"><a href="/homem" style="color: #2b6cb0; font-weight: 600;">O Homem e Dono dos Gatos →</a></p>
         <p style="margin-top: 0.35rem;"><a href="/spoon" style="color: #2b6cb0; font-weight: 600;">Spoon, a colher →</a></p>
+        <p style="margin-top: 0.35rem;"><a href="/rato" style="color: #2b6cb0; font-weight: 600;">Personagens no rato e no telefone →</a></p>
     </footer>
 
     <script>

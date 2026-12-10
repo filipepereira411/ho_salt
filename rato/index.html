@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ho salt — Personagens no rato (PC e telefone)</title>
+    <meta name="description" content="Transfira a app dos personagens do Ho salt: hosaltpersonagens_rato.exe para qualquer PC Windows e hosaltpersonagens_telefone.apk para qualquer telefone Android. Seguem o cursor ou o dedo, estilo Bonzi Buddy." />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            color: #ffffff;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #a5b4fc;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        header h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        header p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+        .hero-illustration {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f8fafc;
+            padding: 1.75rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        main {
+            padding: 2rem;
+        }
+        section {
+            margin-bottom: 2rem;
+        }
+        section:last-child {
+            margin-bottom: 0;
+        }
+        h2 {
+            font-size: 1.35rem;
+            color: #0f172a;
+            margin-bottom: 1rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .opcoes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+        .opcao {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            text-decoration: none;
+            color: inherit;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            border-radius: 14px;
+            padding: 1.35rem 1.4rem;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .opcao:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+        }
+        .opcao .icone {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid #c7d2fe;
+            margin-bottom: 0.45rem;
+        }
+        .opcao .plataforma {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #4338ca;
+        }
+        .opcao .ficheiro {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.9rem;
+            color: #0f172a;
+            word-break: break-all;
+        }
+        .opcao .detalhe {
+            font-size: 0.88rem;
+            color: #475569;
+        }
+        .opcao .cta {
+            margin-top: 0.75rem;
+            align-self: flex-start;
+            background: #2b6cb0;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.62rem 1.15rem;
+            border-radius: 9px;
+            font-size: 0.95rem;
+        }
+        .opcao:hover .cta {
+            background: #24548a;
+        }
+        .opcao.apk {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+        }
+        .opcao.apk .icone {
+            border-color: #a7f3d0;
+        }
+        .opcao.apk .plataforma {
+            color: #047857;
+        }
+        .opcao.apk .cta {
+            background: #047857;
+        }
+        .opcao.apk:hover .cta {
+            background: #036b46;
+        }
+        .nota-dupla {
+            font-size: 0.86rem;
+            color: #64748b;
+            text-align: center;
+            margin-top: 0.9rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+        .card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+        .card h3 {
+            font-size: 1.05rem;
+            color: #4338ca;
+            margin-bottom: 0.4rem;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #475569;
+        }
+        ol.passos {
+            padding-left: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            font-size: 0.97rem;
+        }
+        ol.passos strong {
+            color: #0f172a;
+        }
+        ul.feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        ul.feature-list li {
+            background: #f8fafc;
+            border-left: 4px solid #4338ca;
+            padding: 0.85rem 1.1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.97rem;
+        }
+        ul.feature-list li strong {
+            color: #0f172a;
+        }
+        .aviso {
+            background: #fffaf0;
+            border: 1px solid #fbd38d;
+            border-radius: 10px;
+            padding: 0.9rem 1.1rem;
+            font-size: 0.92rem;
+            color: #744210;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.9em;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 0.05rem 0.3rem;
+        }
+        footer {
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            padding: 1.25rem;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        footer a {
+            color: #0f172a;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="badge">Windows (.exe) · Android (.apk)</span>
+            <h1>Personagens no rato e no telefone</h1>
+            <p>Os nove do elenco a viverem no teu dia a dia, estilo Bonzi Buddy: no PC seguem o cursor, no telefone seguem o dedo — e falam em balões.</p>
+        </header>
+
+        <div class="hero-illustration">
+            <svg width="180" height="150" viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de um cursor com três personagens do Ho salt atrás">
+                <!-- rasto de movimento -->
+                <line x1="20" y1="118" x2="52" y2="104" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                <line x1="16" y1="134" x2="50" y2="126" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                <!-- gato laranja -->
+                <g>
+                    <polygon points="34,58 40,34 52,50" fill="#f6ad55" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                    <polygon points="66,50 72,30 82,48" fill="#f6ad55" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                    <ellipse cx="58" cy="64" rx="26" ry="21" fill="#f6ad55" stroke="#0f172a" stroke-width="3.5"/>
+                    <circle cx="50" cy="62" r="3.4" fill="#0f172a"/>
+                    <circle cx="66" cy="62" r="3.4" fill="#0f172a"/>
+                    <line x1="53" y1="74" x2="63" y2="74" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                </g>
+                <!-- colher -->
+                <g transform="translate(96 30)">
+                    <rect x="10" y="58" width="9" height="42" rx="4.5" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/>
+                    <ellipse cx="14.5" cy="34" rx="22" ry="26" fill="#cbd5e1" stroke="#0f172a" stroke-width="3"/>
+                    <ellipse cx="14.5" cy="34" rx="14" ry="18" fill="#e2e8f0"/>
+                    <circle cx="8" cy="30" r="3.2" fill="#0f172a"/>
+                    <circle cx="21" cy="30" r="3.2" fill="#0f172a"/>
+                    <line x1="9" y1="42" x2="20" y2="42" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+                </g>
+                <!-- cursor -->
+                <path d="M120 96 L120 140 L132 128 L140 144 L148 140 L140 124 L156 124 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <main>
+            <section>
+                <h2>Transferir</h2>
+                <div class="opcoes">
+                    <a class="opcao" href="/rato/hosaltpersonagens_rato.exe" download>
+                        <span class="icone">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2b6cb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="13" rx="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </span>
+                        <span class="plataforma">PC · Windows 10/11</span>
+                        <span class="ficheiro">hosaltpersonagens_rato.exe</span>
+                        <span class="detalhe">Qualquer modelo de PC com Windows. ~35 KB, sem instalação, código-fonte incluído.</span>
+                        <span class="cta">Transferir para PC (.exe)</span>
+                    </a>
+
+                    <a class="opcao apk" href="/rato/hosaltpersonagens_telefone.apk" download>
+                        <span class="icone">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+                                <line x1="11" y1="18" x2="13" y2="18"></line>
+                            </svg>
+                        </span>
+                        <span class="plataforma">Telemóvel · Android 5.0+</span>
+                        <span class="ficheiro">hosaltpersonagens_telefone.apk</span>
+                        <span class="detalhe">Qualquer modelo de telefone Android. ~45 KB, sem anúncios e sem permissões.</span>
+                        <span class="cta">Transferir para telefone (.apk)</span>
+                    </a>
+                </div>
+                <p class="nota-dupla">As duas versões têm o mesmo elenco de 9 personagens e as mesmas falas em português.</p>
+            </section>
+
+            <section>
+                <h2>Como usar</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>No PC (Windows)</h3>
+                        <ol class="passos">
+                            <li><strong>Transferir e executar</strong> o <code>.exe</code>. Se aparecer o SmartScreen, escolher <em>Mais informações → Executar assim mesmo</em> (não está assinado).</li>
+                            <li><strong>Os personagens aparecem ao lado do cursor</strong> e seguem-no pela área de trabalho.</li>
+                            <li><strong>Bandeja do sistema</strong> (junto ao relógio): falar agora, mostrar todos ou só um, tamanho, iniciar com o Windows, abrir o site e sair.</li>
+                            <li><strong>Clique num personagem</strong> para ele falar; duplo-clique abre o canal do YouTube.</li>
+                        </ol>
+                    </div>
+                    <div class="card">
+                        <h3>No telefone (Android)</h3>
+                        <ol class="passos">
+                            <li><strong>Transferir o <code>.apk</code></strong> e abrir o ficheiro. Se o telefone pedir, permitir <em>instalar de fontes desconhecidas</em> para o browser ou gestor de ficheiros.</li>
+                            <li><strong>Arrastar o dedo pelo ecrã</strong>: os nove seguem-no com a mesma física de mola.</li>
+                            <li><strong>Tocar num personagem</strong> para ele falar; sem tocar, falam de vez em quando.</li>
+                            <li><strong>Duplo toque</strong> abre o canal do YouTube; o botão <em>Voltar</em> fecha a app.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>O que faz</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Elenco completo</h3>
+                        <p>Ho salt, Curry, Sig, Amogus, Salgu, Loaf, Half, Maya e Spoon — desenhados em código, cada um com as suas cores e manias.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Helpers</h3>
+                        <p>De vez em quando largam uma dica: beber água, regra 20-20-20 para os olhos, postura, pausa e commits.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Leve em qualquer sítio</h3>
+                        <p>No PC a janela é transparente, deixa passar os cliques e só redesenha quando há movimento. No telefone a app não pede permissões nem liga à rede.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Código e requisitos</h2>
+                <ul class="feature-list">
+                    <li><strong>PC:</strong> Windows 10/11 com .NET Framework 4.8 (já incluído). Fonte: <a href="/rato/Programa.cs" download>Programa.cs</a> (C# / WinForms / GDI+, sem dependências) e <a href="/rato/build.ps1" download>build.ps1</a> para recompilar. Para fechar: botão direito no ícone da bandeja → <em>Sair</em>.</li>
+                    <li><strong>Telefone:</strong> Android 5.0 ou superior, qualquer marca ou modelo. Fonte: <a href="https://github.com/filipepereira411/ho_salt/tree/main/rato/android" target="_blank" rel="noopener">rato/android</a> (Java + Canvas, sem bibliotecas) — compila-se com <code>android/build.ps1</code> e o Android SDK.</li>
+                    <li><strong>Privacidade:</strong> nenhuma das versões envia dados, não tem anúncios e não pede permissões (a de telefone só abre o YouTube se fizer duplo toque).</li>
+                </ul>
+                <p class="aviso" style="margin-top: 1rem;">Ficheiros <code>.exe</code> e <code>.apk</code> transferidos da Internet podem ser bloqueados pelo antivírus ou pelo browser; o código-fonte está acima e no GitHub para conferir antes de executar.</p>
+            </section>
+        </main>
+
+        <footer>
+            Ho salt — projeto de fãs, sem fins comerciais.
+            <p style="margin-top: 0.6rem;"><a href="/">← Elenco de personagens</a> · <a href="/homem">O Homem e Dono dos Gatos</a> · <a href="/spoon">Spoon, a colher</a> · <a href="/auth">Portal de Acesso</a></p>
+        </footer>
+    </div>
+</body>
+</html>
